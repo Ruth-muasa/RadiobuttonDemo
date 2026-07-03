@@ -1,0 +1,58 @@
+
+package javaapplication16;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class JavaApplication16 extends JFrame {
+    private JRadioButton bird, cat, dog, rabbit, pig;
+    private ButtonGroup group;
+
+    public JavaApplication16() {
+        setTitle("RadioButtonDemo");
+        setLayout(new FlowLayout());
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(300, 200);
+
+        // Initialize radio buttons
+        bird = new JRadioButton("Bird");
+        cat = new JRadioButton("Cat");
+        dog = new JRadioButton("Dog");
+        rabbit = new JRadioButton("Rabbit");
+        pig = new JRadioButton("Pig");
+
+        // Group the buttons
+        group = new ButtonGroup();
+        group.add(bird);
+        group.add(cat);
+        group.add(dog);
+        group.add(rabbit);
+        group.add(pig);
+
+        // Add action listener to show the message box
+        ActionListener listener = e -> {
+            JRadioButton selectedButton = (JRadioButton) e.getSource();
+            JOptionPane.showMessageDialog(this, "You selected: " + selectedButton.getText());
+        };
+
+        bird.addActionListener(listener);
+        cat.addActionListener(listener);
+        dog.addActionListener(listener);
+        rabbit.addActionListener(listener);
+        pig.addActionListener(listener);
+
+        // Add to frame
+        add(bird);
+        add(cat);
+        add(dog);
+        add(rabbit);
+        add(pig);
+
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(JavaApplication16::new);
+    }
+}
